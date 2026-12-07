@@ -1,4 +1,4 @@
-package com.mycompany.shiftcover
+package edu.uri.csc305.f26t12
 
 import io.flutter.embedding.android.FlutterActivity
 

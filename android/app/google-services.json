@@ -39,10 +39,54 @@
               "client_type": 3
             },
             {
-              "client_id": "393462876720-elpe4nnj62djiihoam14emherjiovr92.apps.googleusercontent.com",
+              "client_id": "393462876720-9vqdj9aokmmppqpqulrd9bq33b17g1f8.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
-                "bundle_id": "com.mycompany.shiftcover"
+                "bundle_id": "edu.uri.csc305.f26t12"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:393462876720:android:d9132bbf4e3f380456bbf5",
+        "android_client_info": {
+          "package_name": "edu.uri.csc305.f26t12"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "393462876720-tom8lh5n2efdfpd4oo6885comm3rdfh1.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "edu.uri.csc305.f26t12",
+            "certificate_hash": "9bbb3186b2189ef16d8f272bdab59362c395cbb4"
+          }
+        },
+        {
+          "client_id": "393462876720-cdjqi83jm57rd4eg28k2k8isb7l6i5uh.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCen3_uN5Gb4X4Aks8vEJKoTnwQ3RMk9WY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "393462876720-cdjqi83jm57rd4eg28k2k8isb7l6i5uh.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "393462876720-9vqdj9aokmmppqpqulrd9bq33b17g1f8.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "edu.uri.csc305.f26t12"
               }
             }
           ]

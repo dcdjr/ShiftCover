@@ -3,9 +3,9 @@
 <plist version="1.0">
 <dict>
 	<key>CLIENT_ID</key>
-	<string>393462876720-elpe4nnj62djiihoam14emherjiovr92.apps.googleusercontent.com</string>
+	<string>393462876720-9vqdj9aokmmppqpqulrd9bq33b17g1f8.apps.googleusercontent.com</string>
 	<key>REVERSED_CLIENT_ID</key>
-	<string>com.googleusercontent.apps.393462876720-elpe4nnj62djiihoam14emherjiovr92</string>
+	<string>com.googleusercontent.apps.393462876720-9vqdj9aokmmppqpqulrd9bq33b17g1f8</string>
 	<key>ANDROID_CLIENT_ID</key>
 	<string>393462876720-8as7o3kl92it3900hgkmto026df2d2g8.apps.googleusercontent.com</string>
 	<key>API_KEY</key>
@@ -15,7 +15,7 @@
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>com.mycompany.shiftcover</string>
+	<string>edu.uri.csc305.f26t12</string>
 	<key>PROJECT_ID</key>
 	<string>shift-cover-t2hgk4</string>
 	<key>STORAGE_BUCKET</key>
@@ -31,6 +31,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:393462876720:ios:cbb0c968494ab60356bbf5</string>
+	<string>1:393462876720:ios:40aa1a1d9b03821d56bbf5</string>
 </dict>
 </plist>

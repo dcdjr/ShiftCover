@@ -34,16 +34,11 @@ class _HomePageWidgetState extends State<HomePageWidget> {
     // On page load action.
     SchedulerBinding.instance.addPostFrameCallback((_) async {
       logFirebaseEvent('HOME_PAGE_PAGE_HomePage_ON_INIT_STATE');
-      logFirebaseEvent('HomePage_custom_action');
-      await actions.shiftCoverAuthFlow(
-        context,
-        'home',
-        '',
-        '',
-        '',
-        '',
-        '',
-      );
+      logFirebaseEvent('HomePage_navigate_to');
+      if (Navigator.of(context).canPop()) {
+        context.pop();
+      }
+      context.pushNamed(MyShiftsWidget.routeName);
     });
 
     WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
@@ -78,7 +73,7 @@ class _HomePageWidgetState extends State<HomePageWidget> {
                     fontStyle:
                         FlutterFlowTheme.of(context).headlineMedium.fontStyle,
                   ),
-                  color: Colors.white,
+                  color: FlutterFlowTheme.of(context).secondaryBackground,
                   fontSize: 22.0,
                   letterSpacing: 0.0,
                   fontWeight:
@@ -130,7 +125,8 @@ class _HomePageWidgetState extends State<HomePageWidget> {
                                 .titleSmall
                                 .fontStyle,
                           ),
-                          color: Colors.white,
+                          color:
+                              FlutterFlowTheme.of(context).secondaryBackground,
                           letterSpacing: 0.0,
                           fontWeight: FlutterFlowTheme.of(context)
                               .titleSmall
@@ -165,7 +161,7 @@ class _HomePageWidgetState extends State<HomePageWidget> {
                           fontStyle:
                               FlutterFlowTheme.of(context).titleSmall.fontStyle,
                         ),
-                        color: Colors.white,
+                        color: FlutterFlowTheme.of(context).secondaryBackground,
                         letterSpacing: 0.0,
                         fontWeight:
                             FlutterFlowTheme.of(context).titleSmall.fontWeight,
@@ -190,7 +186,7 @@ class _HomePageWidgetState extends State<HomePageWidget> {
                       EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
                   color: FlutterFlowTheme.of(context).primary,
                   textStyle: TextStyle(
-                    color: Colors.white,
+                    color: FlutterFlowTheme.of(context).secondaryBackground,
                   ),
                   borderRadius: BorderRadius.circular(8.0),
                 ),
@@ -209,7 +205,7 @@ class _HomePageWidgetState extends State<HomePageWidget> {
                       EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
                   color: FlutterFlowTheme.of(context).primary,
                   textStyle: TextStyle(
-                    color: Colors.white,
+                    color: FlutterFlowTheme.of(context).secondaryBackground,
                   ),
                   borderRadius: BorderRadius.circular(8.0),
                 ),

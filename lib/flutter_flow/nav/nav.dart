@@ -5,6 +5,8 @@ import 'package:provider/provider.dart';
 
 import '/auth/base_auth_user_provider.dart';
 
+import '/backend/push_notifications/push_notifications_handler.dart'
+    show PushNotificationsHandler;
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 
@@ -85,27 +87,15 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
               appStateNotifier.loggedIn ? MyShiftsWidget() : LoginWidget(),
         ),
         FFRoute(
-          name: LoginWidget.routeName,
-          path: LoginWidget.routePath,
-          builder: (context, params) => LoginWidget(),
+          name: HomePageWidget.routeName,
+          path: HomePageWidget.routePath,
+          requireAuth: true,
+          builder: (context, params) => HomePageWidget(),
         ),
         FFRoute(
-          name: OpenShiftsWidget.routeName,
-          path: OpenShiftsWidget.routePath,
-          requireAuth: true,
-          builder: (context, params) => OpenShiftsWidget(),
-        ),
-        FFRoute(
-          name: MyShiftsWidget.routeName,
-          path: MyShiftsWidget.routePath,
-          requireAuth: true,
-          builder: (context, params) => MyShiftsWidget(),
-        ),
-        FFRoute(
-          name: ManagerApprovalsWidget.routeName,
-          path: ManagerApprovalsWidget.routePath,
-          requireAuth: true,
-          builder: (context, params) => ManagerApprovalsWidget(),
+          name: SignupWidget.routeName,
+          path: SignupWidget.routePath,
+          builder: (context, params) => SignupWidget(),
         ),
         FFRoute(
           name: RequestCoverageWidget.routeName,
@@ -114,33 +104,56 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           builder: (context, params) => RequestCoverageWidget(),
         ),
         FFRoute(
-          name: HomePageWidget.routeName,
-          path: HomePageWidget.routePath,
-          requireAuth: true,
-          builder: (context, params) => HomePageWidget(),
-        ),
-        FFRoute(
           name: ProfileSetupWidget.routeName,
           path: ProfileSetupWidget.routePath,
           requireAuth: true,
           builder: (context, params) => ProfileSetupWidget(),
         ),
         FFRoute(
-          name: SignupWidget.routeName,
-          path: SignupWidget.routePath,
-          builder: (context, params) => SignupWidget(),
-        ),
-        FFRoute(
           name: RequestStatusWidget.routeName,
           path: RequestStatusWidget.routePath,
           requireAuth: true,
-          builder: (context, params) => RequestStatusWidget(),
+          builder: (context, params) => RequestStatusWidget(
+            requestId: params.getParam(
+              'requestId',
+              ParamType.String,
+            ),
+          ),
+        ),
+        FFRoute(
+          name: NotificationsWidget.routeName,
+          path: NotificationsWidget.routePath,
+          requireAuth: true,
+          builder: (context, params) => NotificationsWidget(),
+        ),
+        FFRoute(
+          name: OpenShiftsWidget.routeName,
+          path: OpenShiftsWidget.routePath,
+          requireAuth: true,
+          builder: (context, params) => OpenShiftsWidget(),
+        ),
+        FFRoute(
+          name: LoginWidget.routeName,
+          path: LoginWidget.routePath,
+          builder: (context, params) => LoginWidget(),
         ),
         FFRoute(
           name: ProfileWidget.routeName,
           path: ProfileWidget.routePath,
           requireAuth: true,
           builder: (context, params) => ProfileWidget(),
+        ),
+        FFRoute(
+          name: ManagerApprovalsWidget.routeName,
+          path: ManagerApprovalsWidget.routePath,
+          requireAuth: true,
+          builder: (context, params) => ManagerApprovalsWidget(),
+        ),
+        FFRoute(
+          name: MyShiftsWidget.routeName,
+          path: MyShiftsWidget.routePath,
+          requireAuth: true,
+          builder: (context, params) => MyShiftsWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );
@@ -336,7 +349,7 @@ class FFRoute {
                     ),
                   ),
                 )
-              : page;
+              : PushNotificationsHandler(child: page);
 
           final transitionInfo = state.transitionInfo;
           return transitionInfo.hasTransition

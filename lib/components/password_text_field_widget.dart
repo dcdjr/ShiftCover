@@ -440,8 +440,12 @@ class _PasswordTextFieldWidgetState extends State<PasswordTextFieldWidget> {
                           focusedErrorBorder: InputBorder.none,
                           suffixIcon: InkWell(
                             onTap: () async {
-                              safeSetState(() => _model.inputVisibility =
-                                  !_model.inputVisibility);
+                              await ffTogglePasswordVisibility(
+                                _model.inputFocusNode,
+                                _model.inputTextController,
+                                () => safeSetState(() => _model
+                                    .inputVisibility = !_model.inputVisibility),
+                              );
                             },
                             focusNode: _model.inputPasswordVisibilityFocusNode
                               ..skipTraversal = !(false),

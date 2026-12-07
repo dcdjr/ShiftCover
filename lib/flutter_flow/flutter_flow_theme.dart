@@ -165,6 +165,9 @@ abstract class FlutterFlowTheme {
   String get bodySmallFamily => typography.bodySmallFamily;
   bool get bodySmallIsCustom => typography.bodySmallIsCustom;
   TextStyle get bodySmall => typography.bodySmall;
+  String get flowTitleFamily => typography.flowTitleFamily;
+  bool get flowTitleIsCustom => typography.flowTitleIsCustom;
+  TextStyle get flowTitle => typography.flowTitle;
 
   Typography get typography => ThemeTypography(this);
 }
@@ -177,28 +180,28 @@ class LightModeTheme extends FlutterFlowTheme {
   @Deprecated('Use tertiary instead')
   Color get tertiaryColor => tertiary;
 
-  late Color primary = const Color(0xFF7DE8D0);
-  late Color secondary = const Color(0xFF64748B);
-  late Color tertiary = const Color(0xFF7DE8D0);
+  late Color primary = const Color(0xFF0F766E);
+  late Color secondary = const Color(0xFF475569);
+  late Color tertiary = const Color(0xFF0F766E);
   late Color alternate = const Color(0xFF94A3B8);
-  late Color primaryText = const Color(0xFFFFFFFF);
-  late Color secondaryText = const Color(0xFF94A3B8);
-  late Color primaryBackground = const Color(0xFF111827);
-  late Color secondaryBackground = const Color(0xFF1F2937);
+  late Color primaryText = const Color(0xFF111827);
+  late Color secondaryText = const Color(0xFF475569);
+  late Color primaryBackground = const Color(0xFFF1F5F9);
+  late Color secondaryBackground = const Color(0xFFFFFFFF);
   late Color accent1 = const Color(0x4C4B39EF);
   late Color accent2 = const Color(0x4D39D2C0);
-  late Color accent3 = const Color(0xFF94A3B8);
+  late Color accent3 = const Color(0xFF475569);
   late Color accent4 = const Color(0xCCFFFFFF);
-  late Color success = const Color(0xFF16A34A);
-  late Color warning = const Color(0xFFF59E0B);
-  late Color error = const Color(0xFFDC2626);
-  late Color info = const Color(0xFF2563EB);
+  late Color success = const Color(0xFF15803D);
+  late Color warning = const Color(0xFFB45309);
+  late Color error = const Color(0xFFB91C1C);
+  late Color info = const Color(0xFF1D4ED8);
 
   late Color accentContainer = const Color(0x1A1E3A5F);
   late Color fullContrast = const Color(0xFF000000);
   late Color onAccent = const Color(0xFFFFFFFF);
   late Color onAccentContainer = const Color(0xFF2D2D2D);
-  late Color onBackground = const Color(0xFFFFFFFF);
+  late Color onBackground = const Color(0xFF111827);
   late Color onError = const Color(0xFFFFFFFF);
   late Color onInfo = const Color(0xFFFFFFFF);
   late Color onPrimary = const Color(0xFFFFFFFF);
@@ -206,25 +209,25 @@ class LightModeTheme extends FlutterFlowTheme {
   late Color onSecondary = const Color(0xFFFFFFFF);
   late Color onSecondaryContainer = const Color(0xFF2D2D2D);
   late Color onSuccess = const Color(0xFFFFFFFF);
-  late Color onSurface = const Color(0xFFFFFFFF);
-  late Color onSurfaceVariant = const Color(0xFF64748B);
+  late Color onSurface = const Color(0xFF111827);
+  late Color onSurfaceVariant = const Color(0xFF475569);
   late Color onWarning = const Color(0xFFFFFFFF);
   late Color primaryContainer = const Color(0x1A0D9488);
   late Color secondaryContainer = const Color(0x1A64748B);
   late Color surfaceVariant = const Color(0xFFF1F5F9);
   late Color transparent = const Color(0x00000000);
-  late Color primary15 = const Color(0x267DE8D0);
-  late Color secondaryText60 = const Color(0x9994A3B8);
-  late Color primary10 = const Color(0x1A7DE8D0);
-  late Color primary20 = const Color(0x337DE8D0);
+  late Color primary15 = const Color(0x260F766E);
+  late Color secondaryText60 = const Color(0x99475569);
+  late Color primary10 = const Color(0x1A0F766E);
+  late Color primary20 = const Color(0x330F766E);
   late Color warning10 = const Color(0x1AF59E0B);
   late Color warning20 = const Color(0x33F59E0B);
-  late Color primary30 = const Color(0x4D7DE8D0);
+  late Color primary30 = const Color(0x4D0F766E);
   late Color success10 = const Color(0x1A16A34A);
   late Color error10 = const Color(0x1ADC2626);
   late Color error5 = const Color(0x0DDC2626);
   late Color surfaceVariant10 = const Color(0x1AF1F5F9);
-  late Color secondary20 = const Color(0x3364748B);
+  late Color secondary20 = const Color(0x33475569);
   late Color onPrimary80 = const Color(0xCCFFFFFF);
 }
 
@@ -274,6 +277,9 @@ abstract class Typography {
   String get bodySmallFamily;
   bool get bodySmallIsCustom;
   TextStyle get bodySmall;
+  String get flowTitleFamily;
+  bool get flowTitleIsCustom;
+  TextStyle get flowTitle;
 }
 
 class ThemeTypography extends Typography {
@@ -401,6 +407,14 @@ class ThemeTypography extends Typography {
         fontSize: 12.0,
         height: 1.33,
       );
+  String get flowTitleFamily => 'Inter';
+  bool get flowTitleIsCustom => false;
+  TextStyle get flowTitle => GoogleFonts.inter(
+        color: theme.primaryText,
+        fontWeight: FontWeight.bold,
+        fontSize: 22.0,
+        height: 1.27,
+      );
 }
 
 class DarkModeTheme extends FlutterFlowTheme {
@@ -412,16 +426,16 @@ class DarkModeTheme extends FlutterFlowTheme {
   Color get tertiaryColor => tertiary;
 
   late Color primary = const Color(0xFF7DE8D0);
-  late Color secondary = const Color(0xFF94A3B8);
+  late Color secondary = const Color(0xFFCBD5E1);
   late Color tertiary = const Color(0xFF7DE8D0);
   late Color alternate = const Color(0xFF64748B);
   late Color primaryText = const Color(0xFFFFFFFF);
-  late Color secondaryText = const Color(0xFF94A3B8);
+  late Color secondaryText = const Color(0xFFCBD5E1);
   late Color primaryBackground = const Color(0xFF111827);
   late Color secondaryBackground = const Color(0xFF1F2937);
   late Color accent1 = const Color(0x4C4B39EF);
   late Color accent2 = const Color(0x4D39D2C0);
-  late Color accent3 = const Color(0xFF64748B);
+  late Color accent3 = const Color(0xFFCBD5E1);
   late Color accent4 = const Color(0xB2262D34);
   late Color success = const Color(0xFF4ADE80);
   late Color warning = const Color(0xFFFBBF24);
@@ -433,22 +447,22 @@ class DarkModeTheme extends FlutterFlowTheme {
   late Color onAccent = const Color(0xFF000000);
   late Color onAccentContainer = const Color(0xFFE2E8F0);
   late Color onBackground = const Color(0xFFFFFFFF);
-  late Color onError = const Color(0xFFFFFFFF);
+  late Color onError = const Color(0xFF111827);
   late Color onInfo = const Color(0xFFFFFFFF);
-  late Color onPrimary = const Color(0xFF000000);
+  late Color onPrimary = const Color(0xFF111827);
   late Color onPrimaryContainer = const Color(0xFFE2E8F0);
-  late Color onSecondary = const Color(0xFFFFFFFF);
+  late Color onSecondary = const Color(0xFF111827);
   late Color onSecondaryContainer = const Color(0xFFE2E8F0);
-  late Color onSuccess = const Color(0xFF000000);
+  late Color onSuccess = const Color(0xFF111827);
   late Color onSurface = const Color(0xFFFFFFFF);
-  late Color onSurfaceVariant = const Color(0xFF94A3B8);
-  late Color onWarning = const Color(0xFF000000);
+  late Color onSurfaceVariant = const Color(0xFFCBD5E1);
+  late Color onWarning = const Color(0xFF111827);
   late Color primaryContainer = const Color(0x245EEAD4);
   late Color secondaryContainer = const Color(0x2494A3B8);
   late Color surfaceVariant = const Color(0xFF334155);
   late Color transparent = const Color(0x00000000);
   late Color primary15 = const Color(0x267DE8D0);
-  late Color secondaryText60 = const Color(0x9994A3B8);
+  late Color secondaryText60 = const Color(0x99CBD5E1);
   late Color primary10 = const Color(0x1A7DE8D0);
   late Color primary20 = const Color(0x337DE8D0);
   late Color warning10 = const Color(0x1AFBBF24);
@@ -458,8 +472,8 @@ class DarkModeTheme extends FlutterFlowTheme {
   late Color error10 = const Color(0x1AFCA5A5);
   late Color error5 = const Color(0x0DFCA5A5);
   late Color surfaceVariant10 = const Color(0x1A334155);
-  late Color secondary20 = const Color(0x3394A3B8);
-  late Color onPrimary80 = const Color(0xCC000000);
+  late Color secondary20 = const Color(0x33CBD5E1);
+  late Color onPrimary80 = const Color(0xCC111827);
 }
 
 class FFDesignTokens {
