@@ -60,6 +60,16 @@ class UsersRecord extends FirestoreRecord {
   String get workplaceConnection => _workplaceConnection ?? '';
   bool hasWorkplaceConnection() => _workplaceConnection != null;
 
+  // "jobRole" field.
+  String? _jobRole;
+  String get jobRole => _jobRole ?? '';
+  bool hasJobRole() => _jobRole != null;
+
+  // "notificationsEnabled" field.
+  bool? _notificationsEnabled;
+  bool get notificationsEnabled => _notificationsEnabled ?? false;
+  bool hasNotificationsEnabled() => _notificationsEnabled != null;
+
   void _initializeFields() {
     _email = snapshotData['email'] as String?;
     _displayName = snapshotData['displayName'] as String?;
@@ -70,6 +80,8 @@ class UsersRecord extends FirestoreRecord {
     _createdTime = snapshotData['created_time'] as DateTime?;
     _phoneNumber = snapshotData['phone_number'] as String?;
     _workplaceConnection = snapshotData['workplaceConnection'] as String?;
+    _jobRole = snapshotData['jobRole'] as String?;
+    _notificationsEnabled = snapshotData['notificationsEnabled'] as bool?;
   }
 
   static CollectionReference get collection =>
@@ -114,6 +126,8 @@ Map<String, dynamic> createUsersRecordData({
   DateTime? createdTime,
   String? phoneNumber,
   String? workplaceConnection,
+  String? jobRole,
+  bool? notificationsEnabled,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
@@ -126,6 +140,8 @@ Map<String, dynamic> createUsersRecordData({
       'created_time': createdTime,
       'phone_number': phoneNumber,
       'workplaceConnection': workplaceConnection,
+      'jobRole': jobRole,
+      'notificationsEnabled': notificationsEnabled,
     }.withoutNulls,
   );
 
@@ -145,7 +161,9 @@ class UsersRecordDocumentEquality implements Equality<UsersRecord> {
         e1?.uid == e2?.uid &&
         e1?.createdTime == e2?.createdTime &&
         e1?.phoneNumber == e2?.phoneNumber &&
-        e1?.workplaceConnection == e2?.workplaceConnection;
+        e1?.workplaceConnection == e2?.workplaceConnection &&
+        e1?.jobRole == e2?.jobRole &&
+        e1?.notificationsEnabled == e2?.notificationsEnabled;
   }
 
   @override
@@ -158,7 +176,9 @@ class UsersRecordDocumentEquality implements Equality<UsersRecord> {
         e?.uid,
         e?.createdTime,
         e?.phoneNumber,
-        e?.workplaceConnection
+        e?.workplaceConnection,
+        e?.jobRole,
+        e?.notificationsEnabled
       ]);
 
   @override

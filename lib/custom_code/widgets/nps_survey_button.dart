@@ -10,13 +10,16 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import '/components/button_widget.dart';
-import '/flutter_flow/flutter_flow_theme.dart';
+import 'coverage_navigation.dart';
 
+/// User-initiated NPS survey; saves the signed-in user latest rating.
 class NpsSurveyButton extends StatefulWidget {
   const NpsSurveyButton({super.key, this.width, this.height});
   final double? width, height;
@@ -39,7 +42,8 @@ class _NpsSurveyButtonState extends State<NpsSurveyButton> {
       await showDialog<void>(
           context: context,
           barrierDismissible: false,
-          builder: (_) => const _NpsDialog());
+          builder: (context) =>
+              CoverageNavigation.themed(context, (_) => const _NpsDialog()));
     } finally {
       _dialogOpen = false;
     }
@@ -88,7 +92,11 @@ class _NpsDialogState extends State<_NpsDialog> {
       _error = null;
     });
     try {
-      final token = await user.getIdTokenResult();
+      final membership = await FirebaseFirestore.instance
+          .collection('workplace_members')
+          .doc(user.uid)
+          .get(const GetOptions(source: Source.server))
+          .timeout(const Duration(seconds: 15));
       if (FirebaseAuth.instance.currentUser?.uid != user.uid) {
         throw StateError('Your sign-in changed.');
       }
@@ -98,15 +106,18 @@ class _NpsDialogState extends State<_NpsDialog> {
           .set({
         'user_id': user.uid,
         'score': score,
-        'role': token.claims?['manager'] == true ? 'manager' : 'employee',
+        'role': membership.data()?['active'] == true &&
+                membership.data()?['role'] == 'manager'
+            ? 'manager'
+            : 'employee',
         'timestamp': FieldValue.serverTimestamp(),
-      });
+      }).timeout(const Duration(seconds: 15));
     } catch (_) {
       if (mounted) {
         setState(() {
           _saving = false;
           _error =
-              'Could not save your rating. Check your connection and try again.';
+              'Your rating was not confirmed. Check your connection and try again.';
         });
       }
       return;
@@ -114,8 +125,9 @@ class _NpsDialogState extends State<_NpsDialog> {
     // A confirmed Firestore save is the success boundary; Analytics failure
     // must not turn an already-saved response into a retry/duplicate event.
     try {
-      await FirebaseAnalytics.instance
-          .logEvent(name: 'nps_submitted', parameters: {'score': score});
+      unawaited(FirebaseAnalytics.instance.logEvent(
+          name: 'nps_submitted',
+          parameters: {'score': score}).catchError((Object _) {}));
     } catch (_) {
       debugPrint('NPS saved; Analytics logging was not confirmed.');
     }
@@ -140,7 +152,7 @@ class _NpsDialogState extends State<_NpsDialog> {
                 style: theme.bodyMedium),
             const SizedBox(height: 12),
             DropdownButtonFormField<int>(
-              initialValue: _score,
+              value: _score,
               decoration: const InputDecoration(labelText: 'Score (0–10)'),
               items: List.generate(
                   11,
@@ -163,7 +175,7 @@ class _NpsDialogState extends State<_NpsDialog> {
                 onPressed: _saving || _score == null ? null : _submit,
                 style: FilledButton.styleFrom(
                     backgroundColor: theme.primary,
-                    foregroundColor: theme.info),
+                    foregroundColor: theme.onPrimary),
                 child: Text(_saving ? 'Saving…' : 'Submit')),
           ],
         ));

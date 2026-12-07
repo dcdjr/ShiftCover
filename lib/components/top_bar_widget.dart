@@ -1,5 +1,6 @@
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+import '/custom_code/actions/index.dart' as actions;
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'top_bar_model.dart';
@@ -82,7 +83,55 @@ class _TopBarWidgetState extends State<TopBarWidget> {
                   widget.leadingIconPresent,
                   true,
                 ))
-                  widget.leadingIcon!,
+                  Padding(
+                    padding: EdgeInsets.all(12.0),
+                    child: InkWell(
+                      splashColor: Colors.transparent,
+                      focusColor: Colors.transparent,
+                      hoverColor: Colors.transparent,
+                      highlightColor: Colors.transparent,
+                      onTap: () async {
+                        logFirebaseEvent('TOP_BAR_COMP_Icon_ON_TAP');
+                        logFirebaseEvent('Icon_alert_dialog');
+                        var confirmDialogResponse = await showDialog<bool>(
+                              context: context,
+                              builder: (alertDialogContext) {
+                                return AlertDialog(
+                                  title: Text('Leave profile setup?'),
+                                  content: Text(
+                                      'Unsaved profile changes will be lost. Your account is saved, and you can sign in later to finish setup.'),
+                                  actions: [
+                                    TextButton(
+                                      onPressed: () => Navigator.pop(
+                                          alertDialogContext, false),
+                                      child: Text('Keep editing'),
+                                    ),
+                                    TextButton(
+                                      onPressed: () => Navigator.pop(
+                                          alertDialogContext, true),
+                                      child: Text('Leave setup'),
+                                    ),
+                                  ],
+                                );
+                              },
+                            ) ??
+                            false;
+                        if (confirmDialogResponse) {
+                          logFirebaseEvent('Icon_custom_action');
+                          await actions.shiftCoverAuthFlow(
+                            context,
+                            'logout',
+                            '',
+                            '',
+                            '',
+                            '',
+                            '',
+                          );
+                        }
+                      },
+                      child: widget.leadingIcon!,
+                    ),
+                  ),
                 Expanded(
                   flex: 1,
                   child: Column(

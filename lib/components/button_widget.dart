@@ -80,6 +80,9 @@ class _ButtonWidgetState extends State<ButtonWidget> {
         1.0,
       ),
       child: Container(
+        constraints: BoxConstraints(
+          minHeight: 48.0,
+        ),
         decoration: BoxDecoration(
           color: valueOrDefault<Color>(
             () {
@@ -113,88 +116,7 @@ class _ButtonWidgetState extends State<ButtonWidget> {
             }(),
             FlutterFlowTheme.of(context).primary,
           ),
-          borderRadius: BorderRadius.only(
-            topLeft: Radius.circular(valueOrDefault<double>(
-              () {
-                if (valueOrDefault<String>(
-                      widget.size,
-                      'large',
-                    ) ==
-                    'small') {
-                  return 2.0;
-                } else if (valueOrDefault<String>(
-                      widget.size,
-                      'large',
-                    ) ==
-                    'large') {
-                  return 6.0;
-                } else {
-                  return 4.0;
-                }
-              }(),
-              6.0,
-            )),
-            topRight: Radius.circular(valueOrDefault<double>(
-              () {
-                if (valueOrDefault<String>(
-                      widget.size,
-                      'large',
-                    ) ==
-                    'small') {
-                  return 2.0;
-                } else if (valueOrDefault<String>(
-                      widget.size,
-                      'large',
-                    ) ==
-                    'large') {
-                  return 6.0;
-                } else {
-                  return 4.0;
-                }
-              }(),
-              6.0,
-            )),
-            bottomLeft: Radius.circular(valueOrDefault<double>(
-              () {
-                if (valueOrDefault<String>(
-                      widget.size,
-                      'large',
-                    ) ==
-                    'small') {
-                  return 2.0;
-                } else if (valueOrDefault<String>(
-                      widget.size,
-                      'large',
-                    ) ==
-                    'large') {
-                  return 6.0;
-                } else {
-                  return 4.0;
-                }
-              }(),
-              6.0,
-            )),
-            bottomRight: Radius.circular(valueOrDefault<double>(
-              () {
-                if (valueOrDefault<String>(
-                      widget.size,
-                      'large',
-                    ) ==
-                    'small') {
-                  return 2.0;
-                } else if (valueOrDefault<String>(
-                      widget.size,
-                      'large',
-                    ) ==
-                    'large') {
-                  return 6.0;
-                } else {
-                  return 4.0;
-                }
-              }(),
-              6.0,
-            )),
-          ),
+          borderRadius: BorderRadius.circular(8.0),
           shape: BoxShape.rectangle,
           border: Border.all(
             color: valueOrDefault<Color>(
@@ -234,6 +156,7 @@ class _ButtonWidgetState extends State<ButtonWidget> {
               ),
               child: Padding(
                 padding: EdgeInsetsDirectional.fromSTEB(
+                    16.0,
                     valueOrDefault<double>(
                       () {
                         if (valueOrDefault<String>(
@@ -241,39 +164,21 @@ class _ButtonWidgetState extends State<ButtonWidget> {
                               'large',
                             ) ==
                             'small') {
-                          return 16.0;
+                          return 12;
                         } else if (valueOrDefault<String>(
                               widget.size,
                               'large',
                             ) ==
                             'large') {
-                          return 32.0;
+                          return 16;
                         } else {
-                          return 24.0;
+                          return 12;
                         }
-                      }(),
-                      32.0,
-                    ),
-                    valueOrDefault<double>(
-                      () {
-                        if (valueOrDefault<String>(
-                              widget.size,
-                              'large',
-                            ) ==
-                            'small') {
-                          return 4.0;
-                        } else if (valueOrDefault<String>(
-                              widget.size,
-                              'large',
-                            ) ==
-                            'large') {
-                          return 16.0;
-                        } else {
-                          return 8.0;
-                        }
-                      }(),
+                      }()
+                          .toDouble(),
                       16.0,
                     ),
+                    16.0,
                     valueOrDefault<double>(
                       () {
                         if (valueOrDefault<String>(
@@ -281,42 +186,23 @@ class _ButtonWidgetState extends State<ButtonWidget> {
                               'large',
                             ) ==
                             'small') {
-                          return 16.0;
+                          return 12;
                         } else if (valueOrDefault<String>(
                               widget.size,
                               'large',
                             ) ==
                             'large') {
-                          return 32.0;
+                          return 16;
                         } else {
-                          return 24.0;
+                          return 12;
                         }
-                      }(),
-                      32.0,
-                    ),
-                    valueOrDefault<double>(
-                      () {
-                        if (valueOrDefault<String>(
-                              widget.size,
-                              'large',
-                            ) ==
-                            'small') {
-                          return 4.0;
-                        } else if (valueOrDefault<String>(
-                              widget.size,
-                              'large',
-                            ) ==
-                            'large') {
-                          return 16.0;
-                        } else {
-                          return 8.0;
-                        }
-                      }(),
+                      }()
+                          .toDouble(),
                       16.0,
                     )),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
-                  mainAxisAlignment: MainAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     if (valueOrDefault<bool>(
@@ -324,66 +210,68 @@ class _ButtonWidgetState extends State<ButtonWidget> {
                       true,
                     ))
                       widget.icon!,
-                    Text(
-                      valueOrDefault<String>(
-                        widget.content,
-                        'Log in',
-                      ),
-                      maxLines: 1,
-                      style: FlutterFlowTheme.of(context).labelMedium.override(
-                            font: GoogleFonts.inter(
+                    Flexible(
+                      child: Text(
+                        valueOrDefault<String>(
+                          widget.content,
+                          'Log in',
+                        ),
+                        textAlign: TextAlign.center,
+                        maxLines: 4,
+                        style: FlutterFlowTheme.of(context).bodyMedium.override(
+                              font: GoogleFonts.inter(
+                                fontWeight: FlutterFlowTheme.of(context)
+                                    .bodyMedium
+                                    .fontWeight,
+                                fontStyle: FlutterFlowTheme.of(context)
+                                    .bodyMedium
+                                    .fontStyle,
+                              ),
+                              color: valueOrDefault<Color>(
+                                () {
+                                  if (valueOrDefault<String>(
+                                        widget.variant,
+                                        'primary',
+                                      ) ==
+                                      'secondary') {
+                                    return FlutterFlowTheme.of(context)
+                                        .onSecondary;
+                                  } else if (valueOrDefault<String>(
+                                        widget.variant,
+                                        'primary',
+                                      ) ==
+                                      'outline') {
+                                    return FlutterFlowTheme.of(context)
+                                        .primaryText;
+                                  } else if (valueOrDefault<String>(
+                                        widget.variant,
+                                        'primary',
+                                      ) ==
+                                      'ghost') {
+                                    return FlutterFlowTheme.of(context).primary;
+                                  } else if (valueOrDefault<String>(
+                                        widget.variant,
+                                        'primary',
+                                      ) ==
+                                      'destructive') {
+                                    return FlutterFlowTheme.of(context).onError;
+                                  } else {
+                                    return FlutterFlowTheme.of(context)
+                                        .onPrimary;
+                                  }
+                                }(),
+                                FlutterFlowTheme.of(context).onPrimary,
+                              ),
+                              letterSpacing: 0.0,
                               fontWeight: FlutterFlowTheme.of(context)
-                                  .labelMedium
+                                  .bodyMedium
                                   .fontWeight,
                               fontStyle: FlutterFlowTheme.of(context)
-                                  .labelMedium
+                                  .bodyMedium
                                   .fontStyle,
+                              lineHeight: 1.33,
                             ),
-                            color: valueOrDefault<Color>(
-                              () {
-                                if (valueOrDefault<String>(
-                                      widget.variant,
-                                      'primary',
-                                    ) ==
-                                    'secondary') {
-                                  return FlutterFlowTheme.of(context)
-                                      .onSecondary;
-                                } else if (valueOrDefault<String>(
-                                      widget.variant,
-                                      'primary',
-                                    ) ==
-                                    'outline') {
-                                  return FlutterFlowTheme.of(context)
-                                      .primaryText;
-                                } else if (valueOrDefault<String>(
-                                      widget.variant,
-                                      'primary',
-                                    ) ==
-                                    'ghost') {
-                                  return FlutterFlowTheme.of(context).primary;
-                                } else if (valueOrDefault<String>(
-                                      widget.variant,
-                                      'primary',
-                                    ) ==
-                                    'destructive') {
-                                  return FlutterFlowTheme.of(context).onError;
-                                } else {
-                                  return FlutterFlowTheme.of(context).onPrimary;
-                                }
-                              }(),
-                              FlutterFlowTheme.of(context).onPrimary,
-                            ),
-                            fontSize: 16.0,
-                            letterSpacing: 0.0,
-                            fontWeight: FlutterFlowTheme.of(context)
-                                .labelMedium
-                                .fontWeight,
-                            fontStyle: FlutterFlowTheme.of(context)
-                                .labelMedium
-                                .fontStyle,
-                            lineHeight: 1.33,
-                          ),
-                      overflow: TextOverflow.clip,
+                      ),
                     ),
                     if (valueOrDefault<bool>(
                       widget.iconEndPresent,
