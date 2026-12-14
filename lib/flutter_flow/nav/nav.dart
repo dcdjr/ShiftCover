@@ -110,23 +110,6 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           builder: (context, params) => ProfileSetupWidget(),
         ),
         FFRoute(
-          name: RequestStatusWidget.routeName,
-          path: RequestStatusWidget.routePath,
-          requireAuth: true,
-          builder: (context, params) => RequestStatusWidget(
-            requestId: params.getParam(
-              'requestId',
-              ParamType.String,
-            ),
-          ),
-        ),
-        FFRoute(
-          name: NotificationsWidget.routeName,
-          path: NotificationsWidget.routePath,
-          requireAuth: true,
-          builder: (context, params) => NotificationsWidget(),
-        ),
-        FFRoute(
           name: OpenShiftsWidget.routeName,
           path: OpenShiftsWidget.routePath,
           requireAuth: true,
@@ -150,10 +133,27 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           builder: (context, params) => ManagerApprovalsWidget(),
         ),
         FFRoute(
+          name: NotificationsWidget.routeName,
+          path: NotificationsWidget.routePath,
+          requireAuth: true,
+          builder: (context, params) => NotificationsWidget(),
+        ),
+        FFRoute(
           name: MyShiftsWidget.routeName,
           path: MyShiftsWidget.routePath,
           requireAuth: true,
           builder: (context, params) => MyShiftsWidget(),
+        ),
+        FFRoute(
+          name: RequestStatusWidget.routeName,
+          path: RequestStatusWidget.routePath,
+          requireAuth: true,
+          builder: (context, params) => RequestStatusWidget(
+            requestId: params.getParam(
+              'requestId',
+              ParamType.String,
+            ),
+          ),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );

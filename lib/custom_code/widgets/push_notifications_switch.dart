@@ -68,7 +68,10 @@ class _PushNotificationsSwitchState extends State<PushNotificationsSwitch> {
                         style: theme.bodyMedium
                             .copyWith(color: theme.primaryText)),
                     const SizedBox(height: 4),
-                    Text('You still see every update in Notifications.',
+                    Text(
+                        snap.hasError
+                            ? 'Could not load this setting. Reopen Profile to try again.'
+                            : 'You still see every update in Notifications.',
                         style: theme.bodySmall
                             .copyWith(color: theme.secondaryText)),
                   ],
@@ -80,7 +83,7 @@ class _PushNotificationsSwitchState extends State<PushNotificationsSwitch> {
                 child: Switch(
                   value: enabled,
                   activeColor: theme.primary,
-                  onChanged: !snap.hasData || _pending != null
+                  onChanged: snap.hasError || !snap.hasData || _pending != null
                       ? null
                       : (v) => _save(ref, v),
                 ),

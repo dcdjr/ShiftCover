@@ -79,76 +79,104 @@ class _NotificationsWidgetState extends State<NotificationsWidget> {
                       padding: EdgeInsetsDirectional.fromSTEB(
                           24.0, 16.0, 24.0, 16.0),
                       child: Container(
-                        child: Row(
-                          mainAxisSize: MainAxisSize.max,
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
                           mainAxisAlignment:
                               (FFMainAxisAlignment.start).flutterValue,
                           crossAxisAlignment:
-                              (FFCrossAxisAlignment.center).flutterValue,
+                              (FFCrossAxisAlignment.stretch).flutterValue,
                           textBaseline: TextBaseline.alphabetic,
                           children: [
-                            FlutterFlowIconButton(
-                              borderRadius: 8.0,
-                              buttonSize: 40.0,
-                              fillColor: Colors.transparent,
-                              icon: Icon(
-                                Icons.arrow_back_rounded,
-                                color: FlutterFlowTheme.of(context).primaryText,
-                                size: 24.0,
-                              ),
-                              onPressed: () async {
-                                logFirebaseEvent(
-                                    'NOTIFICATIONS_PAGE_IconButton_ON_TAP');
-                                logFirebaseEvent('IconButton_navigate_back');
-                                context.safePop();
-                              },
-                            ),
-                            Expanded(
-                              child: Text(
-                                'Notifications',
-                                style: FlutterFlowTheme.of(context)
-                                    .flowTitle
-                                    .override(
-                                      font: GoogleFonts.inter(
-                                        fontWeight: FontWeight.bold,
-                                        fontStyle: FlutterFlowTheme.of(context)
-                                            .flowTitle
-                                            .fontStyle,
-                                      ),
-                                      color: FlutterFlowTheme.of(context)
-                                          .primaryText,
-                                      fontSize: 22.0,
-                                      letterSpacing: 0.0,
-                                      fontWeight: FontWeight.bold,
-                                      fontStyle: FlutterFlowTheme.of(context)
-                                          .flowTitle
-                                          .fontStyle,
-                                    ),
-                              ),
-                            ),
-                            Padding(
-                              padding: EdgeInsets.all(8.0),
-                              child: Semantics(
-                                label: 'Mark all notifications as read',
-                                child: InkWell(
-                                  splashColor: Colors.transparent,
-                                  focusColor: Colors.transparent,
-                                  hoverColor: Colors.transparent,
-                                  highlightColor: Colors.transparent,
-                                  onTap: () async {
+                            Row(
+                              mainAxisSize: MainAxisSize.max,
+                              mainAxisAlignment:
+                                  (FFMainAxisAlignment.start).flutterValue,
+                              crossAxisAlignment:
+                                  (FFCrossAxisAlignment.center).flutterValue,
+                              textBaseline: TextBaseline.alphabetic,
+                              children: [
+                                FlutterFlowIconButton(
+                                  borderRadius: 8.0,
+                                  buttonSize: 40.0,
+                                  fillColor: Colors.transparent,
+                                  icon: Icon(
+                                    Icons.arrow_back_rounded,
+                                    color: FlutterFlowTheme.of(context)
+                                        .primaryText,
+                                    size: 24.0,
+                                  ),
+                                  onPressed: () async {
                                     logFirebaseEvent(
-                                        'NOTIFICATIONS_PAGE_Text_ON_TAP');
-                                    logFirebaseEvent('Text_custom_action');
-                                    await actions.markAllNotificationsRead(
-                                      context,
-                                    );
+                                        'NOTIFICATIONS_PAGE_IconButton_ON_TAP');
+                                    logFirebaseEvent(
+                                        'IconButton_navigate_back');
+                                    context.safePop();
                                   },
+                                ),
+                                Expanded(
                                   child: Text(
-                                    'Mark all as read',
+                                    'Notifications',
                                     style: FlutterFlowTheme.of(context)
-                                        .labelMedium
+                                        .flowTitle
                                         .override(
                                           font: GoogleFonts.inter(
+                                            fontWeight: FontWeight.bold,
+                                            fontStyle:
+                                                FlutterFlowTheme.of(context)
+                                                    .flowTitle
+                                                    .fontStyle,
+                                          ),
+                                          color: FlutterFlowTheme.of(context)
+                                              .primaryText,
+                                          fontSize: 22.0,
+                                          letterSpacing: 0.0,
+                                          fontWeight: FontWeight.bold,
+                                          fontStyle:
+                                              FlutterFlowTheme.of(context)
+                                                  .flowTitle
+                                                  .fontStyle,
+                                        ),
+                                  ),
+                                ),
+                              ].divide(SizedBox(width: 16.0)),
+                            ),
+                            Align(
+                              alignment: AlignmentDirectional(1.0, 0.0),
+                              child: Padding(
+                                padding: EdgeInsets.all(8.0),
+                                child: Semantics(
+                                  label: 'Mark all notifications as read',
+                                  child: InkWell(
+                                    splashColor: Colors.transparent,
+                                    focusColor: Colors.transparent,
+                                    hoverColor: Colors.transparent,
+                                    highlightColor: Colors.transparent,
+                                    onTap: () async {
+                                      logFirebaseEvent(
+                                          'NOTIFICATIONS_PAGE_Text_ON_TAP');
+                                      logFirebaseEvent('Text_custom_action');
+                                      await actions.markAllNotificationsRead(
+                                        context,
+                                      );
+                                    },
+                                    child: Text(
+                                      'Mark all as read',
+                                      style: FlutterFlowTheme.of(context)
+                                          .labelMedium
+                                          .override(
+                                            font: GoogleFonts.inter(
+                                              fontWeight:
+                                                  FlutterFlowTheme.of(context)
+                                                      .labelMedium
+                                                      .fontWeight,
+                                              fontStyle:
+                                                  FlutterFlowTheme.of(context)
+                                                      .labelMedium
+                                                      .fontStyle,
+                                            ),
+                                            color: FlutterFlowTheme.of(context)
+                                                .primary,
+                                            letterSpacing: 0.0,
                                             fontWeight:
                                                 FlutterFlowTheme.of(context)
                                                     .labelMedium
@@ -158,23 +186,12 @@ class _NotificationsWidgetState extends State<NotificationsWidget> {
                                                     .labelMedium
                                                     .fontStyle,
                                           ),
-                                          color: FlutterFlowTheme.of(context)
-                                              .primary,
-                                          letterSpacing: 0.0,
-                                          fontWeight:
-                                              FlutterFlowTheme.of(context)
-                                                  .labelMedium
-                                                  .fontWeight,
-                                          fontStyle:
-                                              FlutterFlowTheme.of(context)
-                                                  .labelMedium
-                                                  .fontStyle,
-                                        ),
+                                    ),
                                   ),
                                 ),
                               ),
                             ),
-                          ].divide(SizedBox(width: 16.0)),
+                          ],
                         ),
                       ),
                     ),

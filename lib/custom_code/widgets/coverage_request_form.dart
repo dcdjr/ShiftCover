@@ -141,17 +141,21 @@ class _CoverageRequestFormState extends State<CoverageRequestForm>
 
   Future<void> _generateRecommendations() async {
     final selected = _selected;
+    final operationId = _operationId;
     if (_recommending || selected == null || !_eligibleIds.contains(selected))
       return;
     setState(() {
       _recommending = true;
       _recommendationError = null;
+      _recommendations = [];
+      _explanationSource = null;
     });
     try {
       final result = await FirebaseFunctions.instance
           .httpsCallable('shiftCoverRecommendations')
           .call({'shiftId': selected});
-      if (!mounted || _selected != selected) return;
+      if (!mounted || _selected != selected || _operationId != operationId)
+        return;
       final data = Map<String, dynamic>.from(result.data as Map);
       setState(() {
         _recommendations = (data['candidates'] as List)
@@ -160,14 +164,14 @@ class _CoverageRequestFormState extends State<CoverageRequestForm>
         _explanationSource = data['explanationSource'] as String?;
       });
     } on FirebaseFunctionsException catch (e) {
-      if (mounted && _selected == selected)
+      if (mounted && _selected == selected && _operationId == operationId)
         setState(
           () => _recommendationError = e.code == 'not-found'
               ? 'Recommendations are not configured yet. You can still post a request to your workplace.'
               : e.message ?? 'Could not generate recommendations. Try again.',
         );
     } catch (_) {
-      if (mounted && _selected == selected)
+      if (mounted && _selected == selected && _operationId == operationId)
         setState(
           () => _recommendationError =
               'Could not load recommendations. Check your connection and retry.',
@@ -244,7 +248,7 @@ class _CoverageRequestFormState extends State<CoverageRequestForm>
                         style: Theme.of(context).textTheme.bodySmall,
                       ),
                       TextButton(
-                        onPressed: _saving || !valid
+                        onPressed: _saving || _recommending || !valid
                             ? null
                             : () => _post(targetUid: person['uid'] as String),
                         child:
