@@ -46,7 +46,8 @@ class _CoverageRequestFeedState extends State<CoverageRequestFeed>
     if (mounted)
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(
+        ..showSnackBar(CoverageNavigation.feedback(
+          context,
           content: Text(text),
           duration: Duration(seconds: requestId == null ? 4 : 8),
           action: requestId == null
@@ -96,7 +97,7 @@ class _CoverageRequestFeedState extends State<CoverageRequestFeed>
         requestId: status == 'pending_approval' ? ref.id : null,
       );
     } on FirebaseFunctionsException catch (e) {
-      _message(e.message ?? 'Could not save the change. Retry.');
+      _message(CoverageNavigation.functionError(e));
     } on StateError catch (e) {
       _message(e.message);
     } on FirebaseException catch (e) {
@@ -203,6 +204,11 @@ class _CoverageRequestFeedState extends State<CoverageRequestFeed>
                   ),
                 ],
               ),
+            );
+          if (!CoverageNavigation.validMembership(member))
+            return _notice(
+              'Your workplace connection is incomplete. Contact your manager.',
+              action: 'Go to My Shifts',
             );
           if (widget.mode == 'manager' && member['role'] != 'manager')
             return _notice(

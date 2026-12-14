@@ -124,17 +124,17 @@ final parametersBuilderMap =
   'Signup': ParameterData.none(),
   'RequestCoverage': ParameterData.none(),
   'ProfileSetup': ParameterData.none(),
+  'OpenShifts': ParameterData.none(),
+  'Login': ParameterData.none(),
+  'Profile': ParameterData.none(),
+  'ManagerApprovals': ParameterData.none(),
+  'Notifications': ParameterData.none(),
+  'MyShifts': ParameterData.none(),
   'RequestStatus': (data) async => ParameterData(
         allParams: {
           'requestId': getParameter<String>(data, 'requestId'),
         },
       ),
-  'Notifications': ParameterData.none(),
-  'OpenShifts': ParameterData.none(),
-  'Login': ParameterData.none(),
-  'Profile': ParameterData.none(),
-  'ManagerApprovals': ParameterData.none(),
-  'MyShifts': ParameterData.none(),
 };
 
 Map<String, dynamic> getInitialParameterData(Map<String, dynamic> data) {

@@ -312,16 +312,21 @@ class _WorkplaceHubState extends State<WorkplaceHub>
                     ? db
                         .collection('shifts')
                         .where('workplaceId', isEqualTo: workplace)
-                    : db.collection('shifts').where(
-                          Filter.and(
-                            Filter('workplaceId', isEqualTo: workplace),
-                            Filter.or(
-                              Filter('assigneeUid', isEqualTo: uid),
-                              Filter('originalAssigneeUid', isEqualTo: uid),
-                              Filter('participantUids', arrayContains: uid),
-                            ),
-                          ),
-                        ))
+                    : !_history
+                        ? db
+                            .collection('shifts')
+                            .where('workplaceId', isEqualTo: workplace)
+                            .where('assigneeUid', isEqualTo: uid)
+                        : db.collection('shifts').where(
+                              Filter.and(
+                                Filter('workplaceId', isEqualTo: workplace),
+                                Filter.or(
+                                  Filter('assigneeUid', isEqualTo: uid),
+                                  Filter('originalAssigneeUid', isEqualTo: uid),
+                                  Filter('participantUids', arrayContains: uid),
+                                ),
+                              ),
+                            ))
                 .snapshots(),
             builder: (context, s) {
               if (s.hasError)

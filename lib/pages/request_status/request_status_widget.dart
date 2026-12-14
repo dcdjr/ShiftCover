@@ -161,6 +161,7 @@ class _RequestStatusWidgetState extends State<RequestStatusWidget> {
               Align(
                 alignment: AlignmentDirectional(0.0, 1.0),
                 child: Container(
+                  width: double.infinity,
                   child: wrapWithModel(
                     model: _model.employeeBottomNavModel,
                     updateCallback: () => safeSetState(() {}),
